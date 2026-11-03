@@ -569,6 +569,14 @@ func (r *KbsConfigReconciler) newKbsDeployment(ctx context.Context) (*appsv1.Dep
 		rvpsVM = append(rvpsVM, volumeMount)
 	}
 
+	// extra volumes from KbsDeploymentSpec
+	if r.kbsConfig.Spec.KbsDeploymentSpec.ExtraVolumes != nil {
+		volumes = append(volumes, r.kbsConfig.Spec.KbsDeploymentSpec.ExtraVolumes...)
+	}
+	if r.kbsConfig.Spec.KbsDeploymentSpec.ExtraVolumeMounts != nil {
+		kbsVM = append(kbsVM, r.kbsConfig.Spec.KbsDeploymentSpec.ExtraVolumeMounts...)
+	}
+
 	securityContext := createSecurityContext()
 	env := buildEnvVars(r, ctx)
 	containers := []corev1.Container{r.buildKbsContainer(kbsVM, securityContext, env, kbsDeploymentType)}

@@ -73,6 +73,15 @@ type KbsDeploymentSpec struct {
 	// zero and not specified. Defaults to 1.
 	// +optional
 	Replicas *int32 `json:"replicas,omitempty"`
+
+	// ExtraVolumes defines additional volumes to add to the trustee pod.
+	// Use this to mount host paths (e.g. SPIRE admin socket) into the KBS pod.
+	// +optional
+	ExtraVolumes []corev1.Volume `json:"extraVolumes,omitempty"`
+
+	// ExtraVolumeMounts defines additional volume mounts for the trustee container.
+	// +optional
+	ExtraVolumeMounts []corev1.VolumeMount `json:"extraVolumeMounts,omitempty"`
 }
 
 // KbsConfigSpec defines the desired state of KbsConfig
